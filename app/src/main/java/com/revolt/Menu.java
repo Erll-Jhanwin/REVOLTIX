@@ -59,12 +59,14 @@ public class Menu extends AppCompatActivity {
         email = intent.getStringExtra("email");
         name = intent.getStringExtra("name");
         substringToRemove = "@g.batstate-u.edu.ph";
-        modCode = email.replace(substringToRemove, "");
+        modCode = email == null ? "" : email.replace(substringToRemove, "");
 
 
-        txtName.setText(name);
+        txtName.setText(name == null ? "User" : name);
         srCode.setText(modCode);
-        Picasso.get().load(link).into(profileUser);
+        if (link != null && !link.isEmpty()) {
+            Picasso.get().load(link).into(profileUser);
+        }
 
         BtnPracticeMode = findViewById(R.id.PracticeMode);
         BtnBattleMode = findViewById(R.id.BattleMode);

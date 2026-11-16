@@ -134,6 +134,11 @@ public class offlineQuizBattle extends AppCompatActivity {
         protected void onPostExecute(String jsonData) {
             // Now that JSON data is loaded, you can parse it and update UI
             parseJsonAndPopulateUI(jsonData);
+            if (questions.isEmpty()) {
+                Toast.makeText(offlineQuizBattle.this, "No questions are available for this topic.", Toast.LENGTH_LONG).show();
+                finish();
+                return;
+            }
             displayQuestion();
             itemTextView.setText("Item "+itemNum);
             startTimer();
@@ -236,7 +241,10 @@ public class offlineQuizBattle extends AppCompatActivity {
             @Override
             public void onFinish() {
                 timerTextView.setText("Time's up!");
-                onDestroy();
+                Intent scoreIntent = new Intent(offlineQuizBattle.this, offScoreBoard.class);
+                scoreIntent.putExtra("score", String.valueOf(score));
+                startActivity(scoreIntent);
+                finish();
 
             }
         }.start();
@@ -273,6 +281,8 @@ public class offlineQuizBattle extends AppCompatActivity {
 
 
     private void displayQuestion() {
+        answerRadioGroup.setVisibility(View.VISIBLE);
+        answerRadioGroup.setEnabled(true);
 
         questionsB.setText(questions.get(currentQuestionIndex));
 
@@ -317,6 +327,11 @@ public class offlineQuizBattle extends AppCompatActivity {
     private void checkAnswer(){
 
         int selectedId = answerRadioGroup.getCheckedRadioButtonId();
+        if (selectedId == -1 || currentQuestionIndex >= correctAnswers.size() || !answerRadioGroup.isEnabled()) {
+            return;
+        }
+        answerRadioGroup.setEnabled(false);
+        answerRadioGroup.setVisibility(View.GONE);
 
         //getting the selected radio button
         RadioButton selectedRadioButton = findViewById(selectedId);
@@ -336,6 +351,7 @@ public class offlineQuizBattle extends AppCompatActivity {
         // Move to the next question
         if (currentQuestionIndex < questions.size()) {
             displayQuestion();
+            answerRadioGroup.setEnabled(true);
             itemNum++;
             itemTextView.setText("Item " +itemNum);
         } else {

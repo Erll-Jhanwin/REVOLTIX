@@ -111,6 +111,8 @@ public class offQuizDiff extends AppCompatActivity {
         btnOffEasy.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                int requestedCount = parseRequestedCount();
+                if (requestedCount < 1) return;
 
                 if(mode.equalsIgnoreCase("PracticeMode")){
 
@@ -118,7 +120,7 @@ public class offQuizDiff extends AppCompatActivity {
                         Toast.makeText(offQuizDiff.this, "Please enter the Number of Item", Toast.LENGTH_SHORT).show();
                     }else if(numOfItem.getText().toString().equals("0")){
                         Toast.makeText(offQuizDiff.this, "Enter the Number higher than 0", Toast.LENGTH_SHORT).show();
-                    }else if (Integer.parseInt(numOfItem.getText().toString()) > countEasy){
+                    }else if (requestedCount > countEasy){
                         Toast.makeText(offQuizDiff.this, "Too much value. Number of Question:"+countEasy, Toast.LENGTH_SHORT).show();
                     }else{
 
@@ -138,7 +140,7 @@ public class offQuizDiff extends AppCompatActivity {
                         Toast.makeText(offQuizDiff.this, "Please enter the Number of Item", Toast.LENGTH_SHORT).show();
                     }else if(numOfItem.getText().toString().equals("0")){
                         Toast.makeText(offQuizDiff.this, "Enter the Number higher than 0", Toast.LENGTH_SHORT).show();
-                    }else if (Integer.parseInt(numOfItem.getText().toString()) > countEasy){
+                    }else if (requestedCount > countEasy){
                         Toast.makeText(offQuizDiff.this, "Too much value. Number of Question:"+countEasy, Toast.LENGTH_SHORT).show();
                     }else if (selectedItem.equalsIgnoreCase("Hours")) {
                         Toast.makeText(offQuizDiff.this, "Select Time", Toast.LENGTH_SHORT).show();
@@ -162,6 +164,8 @@ public class offQuizDiff extends AppCompatActivity {
         btnOffMedium.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                int requestedCount = parseRequestedCount();
+                if (requestedCount < 1) return;
 
                 if(mode.equalsIgnoreCase("PracticeMode")){
 
@@ -169,7 +173,7 @@ public class offQuizDiff extends AppCompatActivity {
                         Toast.makeText(offQuizDiff.this, "Please enter the Number of Item", Toast.LENGTH_SHORT).show();
                     }else if(numOfItem.getText().toString().equals("0")){
                         Toast.makeText(offQuizDiff.this, "Enter the Number higher than 0", Toast.LENGTH_SHORT).show();
-                    }else if (Integer.parseInt(numOfItem.getText().toString()) > countMedium){
+                    }else if (requestedCount > countMedium){
                         Toast.makeText(offQuizDiff.this, "Too much value. Number of Question:"+countMedium, Toast.LENGTH_SHORT).show();
                     }else {
                         Intent offQuizBattle = new Intent(getApplicationContext(), offPractice.class);
@@ -187,7 +191,7 @@ public class offQuizDiff extends AppCompatActivity {
                         Toast.makeText(offQuizDiff.this, "Please enter the Number of Item", Toast.LENGTH_SHORT).show();
                     }else if(numOfItem.getText().toString().equals("0")){
                         Toast.makeText(offQuizDiff.this, "Enter the Number higher than 0", Toast.LENGTH_SHORT).show();
-                    }else if (Integer.parseInt(numOfItem.getText().toString()) > countMedium){
+                    }else if (requestedCount > countMedium){
                         Toast.makeText(offQuizDiff.this, "Too much value. Number of Question:"+countMedium, Toast.LENGTH_SHORT).show();
                     }else if (selectedItem.equalsIgnoreCase("Hours")) {
                         Toast.makeText(offQuizDiff.this, "Select Time", Toast.LENGTH_SHORT).show();
@@ -210,6 +214,8 @@ public class offQuizDiff extends AppCompatActivity {
         btnOffHard.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                int requestedCount = parseRequestedCount();
+                if (requestedCount < 1) return;
 
                 if(mode.equalsIgnoreCase("PracticeMode")){
 
@@ -217,7 +223,7 @@ public class offQuizDiff extends AppCompatActivity {
                         Toast.makeText(offQuizDiff.this, "Please enter the Number of Item", Toast.LENGTH_SHORT).show();
                     }else if(numOfItem.getText().toString().equals("0")){
                         Toast.makeText(offQuizDiff.this, "Enter the Number higher than 0", Toast.LENGTH_SHORT).show();
-                    }else if (Integer.parseInt(numOfItem.getText().toString()) > countHard){
+                    }else if (requestedCount > countHard){
                         Toast.makeText(offQuizDiff.this, "Too much value. Number of Question:"+countHard, Toast.LENGTH_SHORT).show();
                     }else {
 
@@ -236,7 +242,7 @@ public class offQuizDiff extends AppCompatActivity {
                         Toast.makeText(offQuizDiff.this, "Please enter the Number of Item", Toast.LENGTH_SHORT).show();
                     }else if(numOfItem.getText().toString().equals("0")){
                         Toast.makeText(offQuizDiff.this, "Enter the Number higher than 0", Toast.LENGTH_SHORT).show();
-                    }else if (Integer.parseInt(numOfItem.getText().toString()) > countHard){
+                    }else if (requestedCount > countHard){
                         Toast.makeText(offQuizDiff.this, "Too much value. Number of Question:"+countHard, Toast.LENGTH_SHORT).show();
                     }else if (selectedItem.equalsIgnoreCase("Hours")) {
                         Toast.makeText(offQuizDiff.this, "Select Time", Toast.LENGTH_SHORT).show();
@@ -260,6 +266,21 @@ public class offQuizDiff extends AppCompatActivity {
 
 
 
+
+    private int parseRequestedCount() {
+        String value = numOfItem.getText().toString().trim();
+        try {
+            int count = Integer.parseInt(value);
+            if (count < 1) {
+                Toast.makeText(this, "Enter a number higher than 0", Toast.LENGTH_SHORT).show();
+                return -1;
+            }
+            return count;
+        } catch (NumberFormatException exception) {
+            Toast.makeText(this, "Enter a valid number of questions", Toast.LENGTH_SHORT).show();
+            return -1;
+        }
+    }
 
     @SuppressLint("StaticFieldLeak")
     private class ReadJsonTask extends AsyncTask<Void, Void, String> {

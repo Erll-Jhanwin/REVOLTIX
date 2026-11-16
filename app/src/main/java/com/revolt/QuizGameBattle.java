@@ -145,8 +145,11 @@ public class QuizGameBattle extends AppCompatActivity {
                     // Shuffle the list randomly
                     Collections.shuffle(children);
 
-                    // Retrieve a subset of children nodes based on your desired number
-                    List<DataSnapshot> randomChildren = children.subList(0, questionCounter);
+                    questions.clear();
+                    correctAnswers.clear();
+                    confusionChoices.clear();
+                    imageQuestion.clear();
+                    List<DataSnapshot> randomChildren = children.subList(0, Math.min(questionCounter, children.size()));
 
                     // Now you can process the randomly selected children nodes
                     for (DataSnapshot child : randomChildren) {
@@ -178,9 +181,19 @@ public class QuizGameBattle extends AppCompatActivity {
                     }
 
 
-                    displayQuestion();
-                    startTimer();
-                    itemTextView.setText("Item "+itemNum);
+                    if (questions.isEmpty()) {
+                        Toast.makeText(QuizGameBattle.this, "No questions are available for this topic.", Toast.LENGTH_LONG).show();
+                        finish();
+                    } else {
+                        displayQuestion();
+                        startTimer();
+                        itemTextView.setText("Item "+itemNum);
+                        database.removeEventListener(valueEventListener);
+                    }
+                } else {
+                    Toast.makeText(QuizGameBattle.this, "No questions are available for this topic.", Toast.LENGTH_LONG).show();
+                    database.removeEventListener(valueEventListener);
+                    finish();
                 }
 
             }
@@ -225,7 +238,7 @@ public class QuizGameBattle extends AppCompatActivity {
         formatter = DateTimeFormatter.ofPattern("hh:mm:ss a");
         formattedDateTime = currentTime.format(formatter);
 
-        setTimeKey = formattedDateTime;
+        setTimeKey = formattedDateTime + System.nanoTime();
     }
 
 
@@ -249,23 +262,11 @@ public class QuizGameBattle extends AppCompatActivity {
             @Override
             public void onFinish() {
                 timerTextView.setText("Time's up!");
-                currentQuestionIndex++;
-
-                // Move to the next question
-                if (currentQuestionIndex < questions.size()) {
-                    displayQuestion();
-                    itemNum++;
-                    itemTextView.setText("Item " +itemNum);
-                } else {
-                    countDownTimer.cancel();
-                    questions.clear();
-                    correctAnswers.clear();
-                    confusionChoices.clear();
-                    Toast.makeText(QuizGameBattle.this, "Quiz completed!", Toast.LENGTH_SHORT).show();
-                    SaveDataToDatabase();
-                    finish();
-                    //ending of quiz
-                }
+                answerRadioGroup.setEnabled(false);
+                answerRadioGroup.setVisibility(View.GONE);
+                Toast.makeText(QuizGameBattle.this, "Time's up!", Toast.LENGTH_SHORT).show();
+                SaveDataToDatabase();
+                finish();
             }
         }.start();
     }
@@ -277,6 +278,9 @@ public class QuizGameBattle extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        if (database != null && valueEventListener != null) {
+            database.removeEventListener(valueEventListener);
+        }
         super.onDestroy();
         if (countDownTimer != null) {
             countDownTimer.cancel();
@@ -284,6 +288,7 @@ public class QuizGameBattle extends AppCompatActivity {
     }
 
     private void displayQuestion() {
+        answerRadioGroup.setVisibility(View.VISIBLE);
 
         if(!imageQuestion.get(currentQuestionIndex).equals("blank")){
             Picasso.get().load(imageQuestion.get(currentQuestionIndex)).into(imgQues);
@@ -392,6 +397,13 @@ public class QuizGameBattle extends AppCompatActivity {
     private void checkAnswer(){
 
         int selectedId = answerRadioGroup.getCheckedRadioButtonId();
+        if (selectedId == -1 || currentQuestionIndex >= correctAnswers.size()) {
+            return;
+        }
+        if (answerRadioGroup.getVisibility() != View.VISIBLE) {
+            return;
+        }
+        answerRadioGroup.setVisibility(View.GONE);
 
         //getting the selected radio button
         RadioButton selectedRadioButton = findViewById(selectedId);
@@ -445,7 +457,5 @@ public class QuizGameBattle extends AppCompatActivity {
 
 
     }
-
-
 
 }

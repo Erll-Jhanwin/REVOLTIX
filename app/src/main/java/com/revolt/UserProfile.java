@@ -86,13 +86,14 @@ public class UserProfile extends AppCompatActivity implements SelectListener{
                     String email = snapshot.child("email").getValue(String.class);
                     String linkPic = snapshot.child("profile").getValue(String.class);
                     String substringToRemove = "@g.batstate-u.edu.ph";
-                    assert email != null;
-                    String SrCode = email.replace(substringToRemove, "");
+                    String SrCode = email == null ? "" : email.replace(substringToRemove, "");
 
                     // Set the values to the TextViews
                     NameOfUser.setText(name);
                     idSrCode.setText(SrCode);
-                    Picasso.get().load(linkPic).into(UserProPicture);
+                    if (linkPic != null && !linkPic.isEmpty()) {
+                        Picasso.get().load(linkPic).into(UserProPicture);
+                    }
                 }
 
             }
@@ -117,6 +118,9 @@ public class UserProfile extends AppCompatActivity implements SelectListener{
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 listHis.clear();
+                values.clear();
+                valuesM.clear();
+                valuesH.clear();
                 for (DataSnapshot dataSnapshot : snapshot.getChildren()) {
 
                     String Id = dataSnapshot.getKey();
@@ -124,12 +128,16 @@ public class UserProfile extends AppCompatActivity implements SelectListener{
                     String diff = dataSnapshot.child("Difficulty").getValue(String.class);
                     String time = dataSnapshot.child("Time").getValue(String.class);
                     String topic = dataSnapshot.child("Topic").getValue(String.class);
-                    int score = dataSnapshot.child("score").getValue(Integer.class);
+                    Integer scoreValue = dataSnapshot.child("score").getValue(Integer.class);
+                    if (diff == null || scoreValue == null) {
+                        continue;
+                    }
+                    int score = scoreValue;
 
 
                     listHis.add(new History(date,diff,time,topic,score,Id));
 
-                    switch (Objects.requireNonNull(diff)) {
+                    switch (diff) {
                         case "Easy":
                             values.add(score);
                             break;

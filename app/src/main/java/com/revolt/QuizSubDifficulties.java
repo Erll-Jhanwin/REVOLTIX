@@ -156,6 +156,8 @@ public class QuizSubDifficulties extends AppCompatActivity {
 
         btnEasy.setOnClickListener(v -> {
             assert Mode != null;
+            int requestedCount = parseRequestedCount();
+            if (requestedCount < 1) return;
             if(Mode.equals("PracticeMode")){
 
 
@@ -167,7 +169,7 @@ public class QuizSubDifficulties extends AppCompatActivity {
 
                     Toast.makeText(QuizSubDifficulties.this, "Enter the Number higher than 0", Toast.LENGTH_SHORT).show();
 
-                } else if (Integer.parseInt(numOfItem.getText().toString()) > easy) {
+                } else if (requestedCount > easy) {
 
                     Toast.makeText(QuizSubDifficulties.this, "Too much value. Number of Question:"+easy, Toast.LENGTH_SHORT).show();
 
@@ -199,7 +201,7 @@ public class QuizSubDifficulties extends AppCompatActivity {
 
                     Toast.makeText(QuizSubDifficulties.this, "Enter the Number higher than 0", Toast.LENGTH_SHORT).show();
 
-                }else if (Integer.parseInt(numOfItem.getText().toString()) > easy) {
+                }else if (requestedCount > easy) {
 
                     Toast.makeText(QuizSubDifficulties.this, "Too much value. Number of Question:"+easy, Toast.LENGTH_SHORT).show();
 
@@ -236,6 +238,8 @@ public class QuizSubDifficulties extends AppCompatActivity {
 
         btnMedium.setOnClickListener(v -> {
             assert Mode != null;
+            int requestedCount = parseRequestedCount();
+            if (requestedCount < 1) return;
             if(Mode.equals("PracticeMode")){
 
                 if(numOfItem.getText().toString().equals("")){
@@ -246,7 +250,7 @@ public class QuizSubDifficulties extends AppCompatActivity {
 
                     Toast.makeText(QuizSubDifficulties.this, "Enter the Number higher than 0", Toast.LENGTH_SHORT).show();
 
-                }else if (Integer.parseInt(numOfItem.getText().toString()) > medium) {
+                }else if (requestedCount > medium) {
 
                     Toast.makeText(QuizSubDifficulties.this, "Too much value. Number of Question:"+medium, Toast.LENGTH_SHORT).show();
 
@@ -277,7 +281,7 @@ public class QuizSubDifficulties extends AppCompatActivity {
 
                     Toast.makeText(QuizSubDifficulties.this, "Enter the Number higher than 0", Toast.LENGTH_SHORT).show();
 
-                }else if (Integer.parseInt(numOfItem.getText().toString()) > medium) {
+                }else if (requestedCount > medium) {
 
                     Toast.makeText(QuizSubDifficulties.this, "Too much value. Number of Question:"+medium, Toast.LENGTH_SHORT).show();
 
@@ -315,6 +319,8 @@ public class QuizSubDifficulties extends AppCompatActivity {
 
         btnHard.setOnClickListener(v -> {
             assert Mode != null;
+            int requestedCount = parseRequestedCount();
+            if (requestedCount < 1) return;
             if(Mode.equals("PracticeMode")){
 
                 if(numOfItem.getText().toString().equals("")){
@@ -325,7 +331,7 @@ public class QuizSubDifficulties extends AppCompatActivity {
 
                     Toast.makeText(QuizSubDifficulties.this, "Enter the Number higher than 0", Toast.LENGTH_SHORT).show();
 
-                }else if (Integer.parseInt(numOfItem.getText().toString()) > hard) {
+                }else if (requestedCount > hard) {
 
                     Toast.makeText(QuizSubDifficulties.this, "Too much value. Number of Question:"+hard, Toast.LENGTH_SHORT).show();
 
@@ -357,7 +363,7 @@ public class QuizSubDifficulties extends AppCompatActivity {
 
                     Toast.makeText(QuizSubDifficulties.this, "Enter the Number higher than 0", Toast.LENGTH_SHORT).show();
 
-                }else if (Integer.parseInt(numOfItem.getText().toString()) > hard) {
+                }else if (requestedCount > hard) {
 
                     Toast.makeText(QuizSubDifficulties.this, "Too much value. Number of Question:"+hard, Toast.LENGTH_SHORT).show();
 
@@ -391,6 +397,21 @@ public class QuizSubDifficulties extends AppCompatActivity {
 
         });
 
+    }
+
+    private int parseRequestedCount() {
+        String value = numOfItem.getText().toString().trim();
+        try {
+            int count = Integer.parseInt(value);
+            if (count < 1) {
+                Toast.makeText(this, "Enter a number higher than 0", Toast.LENGTH_SHORT).show();
+                return -1;
+            }
+            return count;
+        } catch (NumberFormatException exception) {
+            Toast.makeText(this, "Enter a valid number of questions", Toast.LENGTH_SHORT).show();
+            return -1;
+        }
     }
 
     @Override

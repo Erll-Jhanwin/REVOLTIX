@@ -115,9 +115,9 @@ public class LeaderboardHard extends AppCompatActivity {
                     String email = dataSnapshot.child("email").getValue(String.class);
                     String id = dataSnapshot.child("id").getValue(String.class);
                     String profile = dataSnapshot.child("profile").getValue(String.class);
-                    int score = dataSnapshot.child("score").getValue(Integer.class);
-                    int scoreM = dataSnapshot.child("scoreMedium").getValue(Integer.class);
-                    int scoreH = dataSnapshot.child("scoreHard").getValue(Integer.class);
+                    int score = dataSnapshot.child("score").getValue(Integer.class) == null ? 0 : dataSnapshot.child("score").getValue(Integer.class);
+                    int scoreM = dataSnapshot.child("scoreMedium").getValue(Integer.class) == null ? 0 : dataSnapshot.child("scoreMedium").getValue(Integer.class);
+                    int scoreH = dataSnapshot.child("scoreHard").getValue(Integer.class) == null ? 0 : dataSnapshot.child("scoreHard").getValue(Integer.class);
                     list.add(new UserNew(name,email,id,profile,score,scoreM,scoreH));
                 }
 

@@ -107,8 +107,12 @@ public class QuizGame extends AppCompatActivity {
                     }
                     // Shuffle the list randomly
                     Collections.shuffle(children);
-                    // Retrieve a subset of children nodes based on your desired number
-                    List<DataSnapshot> randomChildren = children.subList(0, questionCounter);
+                    // A database update can arrive more than once; start from a clean question set.
+                    questions.clear();
+                    correctAnswers.clear();
+                    confusionChoices.clear();
+                    // Use the available questions if the requested count has gone stale.
+                    List<DataSnapshot> randomChildren = children.subList(0, Math.min(questionCounter, children.size()));
                     // Now you can process the randomly selected children nodes
                     for (DataSnapshot child : randomChildren) {
                         // Retrieve data from each child node as needed
@@ -118,12 +122,8 @@ public class QuizGame extends AppCompatActivity {
                         String choice3 = child.child("incorrect").child("choice3").child("choiceText").getValue(String.class);
                         String choice4 = child.child("incorrect").child("choice4").child("choiceText").getValue(String.class);
 
-                        if(child.child("correct").hasChild("choiceImageURL1")){
-                            String correctAnsImage = child.child("correct").child("choiceImageURL1").getValue(String.class);
-                            correctAnswers.add(correctAnsImage);
-                        }else{
-                            correctAnswers.add(correctAns);
-                        }
+                        // The answer controls display text, so compare against the text value.
+                        correctAnswers.add(correctAns);
 
                         questions.add(question);
 //                        correctAnswers.add(correctAns);
@@ -139,7 +139,17 @@ public class QuizGame extends AppCompatActivity {
                         // Process the retrieved data as required
                     }
 
-                    displayQuestion();
+                    if (questions.isEmpty()) {
+                        Toast.makeText(QuizGame.this, "No questions are available for this topic.", Toast.LENGTH_LONG).show();
+                        finish();
+                    } else {
+                        displayQuestion();
+                        database.removeEventListener(loadQuestions);
+                    }
+                } else {
+                    Toast.makeText(QuizGame.this, "No questions are available for this topic.", Toast.LENGTH_LONG).show();
+                    database.removeEventListener(loadQuestions);
+                    finish();
                 }
 
             }
@@ -219,6 +229,9 @@ public class QuizGame extends AppCompatActivity {
     private void checkAnswer(){
 
         int selectedId = answerRadioGroup.getCheckedRadioButtonId();
+        if (selectedId == -1 || currentQuestionIndex >= correctAnswers.size()) {
+            return;
+        }
         next = findViewById(R.id.btnNext);
         answerRadioGroup.setVisibility(View.GONE);
 
@@ -271,6 +284,22 @@ public class QuizGame extends AppCompatActivity {
             answerRadioGroup.setVisibility(View.VISIBLE);
         });
 
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (database != null && loadQuestions != null) {
+            database.removeEventListener(loadQuestions);
+        }
+        if (Right != null) {
+            Right.release();
+            Right = null;
+        }
+        if (Wrong != null) {
+            Wrong.release();
+            Wrong = null;
+        }
+        super.onDestroy();
     }
 
 }

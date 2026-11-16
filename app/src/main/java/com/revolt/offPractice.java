@@ -140,6 +140,11 @@ public class offPractice extends AppCompatActivity {
         protected void onPostExecute(String jsonData) {
             // Now that JSON data is loaded, you can parse it and update UI
             parseJsonAndPopulateUI(jsonData);
+            if (questions.isEmpty()) {
+                Toast.makeText(offPractice.this, "No questions are available for this topic.", Toast.LENGTH_LONG).show();
+                finish();
+                return;
+            }
             displayQuestion();
             itemTextView.setText("Item "+itemNum);
 //            startTimer();
@@ -274,6 +279,9 @@ public class offPractice extends AppCompatActivity {
     private void checkAnswer(){
 
         int selectedId = answerRadioGroup.getCheckedRadioButtonId();
+        if (selectedId == -1 || currentQuestionIndex >= correctAnswers.size() || btnOffNext.getVisibility() == View.VISIBLE) {
+            return;
+        }
 
         //getting the selected radio button
         RadioButton selectedRadioButton = findViewById(selectedId);
@@ -337,4 +345,16 @@ public class offPractice extends AppCompatActivity {
 
 
 
+    @Override
+    protected void onDestroy() {
+        if (Right != null) {
+            Right.release();
+            Right = null;
+        }
+        if (Wrong != null) {
+            Wrong.release();
+            Wrong = null;
+        }
+        super.onDestroy();
+    }
 }

@@ -96,14 +96,18 @@ public class ScoreDashboard extends AppCompatActivity {
             @SuppressLint("NotifyDataSetChanged")
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
+                easyTotal = 0;
+                mediumTotal = 0;
+                hardTotal = 0;
                 for (DataSnapshot dataSnapshot : snapshot.getChildren()) {
-
-
-
                     String diff = dataSnapshot.child("Difficulty").getValue(String.class);
-                    int score = dataSnapshot.child("score").getValue(Integer.class);
+                    Integer scoreValue = dataSnapshot.child("score").getValue(Integer.class);
+                    if (diff == null || scoreValue == null) {
+                        continue;
+                    }
+                    int score = scoreValue;
 
-                    switch (Objects.requireNonNull(diff)) {
+                    switch (diff) {
                         case "Easy":
                             easyTotal += score;
                             break;
