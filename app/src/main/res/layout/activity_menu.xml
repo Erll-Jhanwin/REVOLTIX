@@ -17,11 +17,10 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <pl.droidsonroids.gif.GifImageView
+        <View
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:src="@drawable/bluebg" />
+            android:background="@drawable/page_background" />
 
 
         <!-- Your layout file -->
@@ -84,7 +83,7 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="499dp"
+            android:layout_height="wrap_content"
             android:layout_below="@+id/MainLinearLayout1"
             android:layout_alignParentBottom="true"
 
@@ -94,20 +93,20 @@
             android:shadowRadius="10"
 
             android:layout_marginTop="2dp"
-            android:layout_marginBottom="146dp"
+            android:layout_marginBottom="84dp"
             android:gravity="center"
             android:orientation="vertical">
 
             <ImageView
                 android:id="@+id/imageView6"
-                android:layout_width="262dp"
-                android:layout_height="303dp"
+                android:layout_width="200dp"
+                android:layout_height="220dp"
                 android:contentDescription="@string/revoltix_logo"
                 android:src="@drawable/revoltixlogo" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="76dp"
+                android:layout_height="64dp"
                 android:gravity="center"
                 android:padding="10dp">
 
@@ -147,7 +146,7 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="76dp"
+                android:layout_height="64dp"
                 android:gravity="center"
                 android:padding="10dp">
 

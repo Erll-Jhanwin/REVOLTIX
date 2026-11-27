@@ -12,14 +12,14 @@
         android:layout_height="match_parent">
 
 
-        <pl.droidsonroids.gif.GifImageView
+        <View
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:src="@drawable/bluebg" />
+            android:background="@drawable/page_background" />
 
 
         <LinearLayout
+            android:id="@+id/leaderboardHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
@@ -39,7 +39,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/leaderboards"
-                android:textSize="60sp"
+                android:textSize="36sp"
                 android:textColor="@color/yellow"
                 android:fontFamily="@font/futura_display"/>
 
@@ -50,13 +50,13 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/userList"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_below="@id/leaderboardHeader"
             android:layout_alignParentBottom="true"
-            android:layout_marginBottom="364dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp" />
 
 
     </RelativeLayout>

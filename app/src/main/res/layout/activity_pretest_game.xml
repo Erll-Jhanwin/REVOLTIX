@@ -11,11 +11,10 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <pl.droidsonroids.gif.GifImageView
+        <View
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:src="@drawable/bluebg" />
+            android:background="@drawable/page_background" />
 
         <LinearLayout
             android:id="@+id/linearLayout"
@@ -48,17 +47,17 @@
         <LinearLayout
             android:id="@+id/layoutMechanics"
             android:layout_width="match_parent"
-            android:layout_height="457dp"
+            android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
             android:layout_marginTop="58dp"
-            android:layout_marginBottom="178dp"
+            android:layout_marginBottom="24dp"
             android:gravity="center"
             android:orientation="vertical"
             android:padding="10dp">
 
             <LinearLayout
-                android:layout_width="339dp"
-                android:layout_height="100dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_margin="10dp"
                 android:gravity="center"
                 android:orientation="horizontal"
@@ -80,7 +79,7 @@
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="297dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/glassmorphism"
                 android:gravity="center"
@@ -89,7 +88,7 @@
 
                 <TextView
                     android:id="@+id/scoreFinish"
-                    android:layout_width="257dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/futura_display"
                     android:padding="0dp"
@@ -103,7 +102,7 @@
 
 
             <LinearLayout
-                android:layout_width="202dp"
+                android:layout_width="match_parent"
                 android:layout_height="80dp"
                 android:gravity="center"
                 android:orientation="horizontal">
@@ -133,7 +132,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
             android:layout_marginTop="58dp"
-            android:layout_marginBottom="123dp"
+            android:layout_marginBottom="24dp"
             android:gravity="center"
             android:orientation="vertical"
             android:padding="20dp">
